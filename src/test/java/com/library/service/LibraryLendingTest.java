@@ -50,7 +50,8 @@ class LibraryLendingTest {
                 new InMemoryItemRepository(),
                 new InMemoryPatronRepository(),
                 new InMemoryLoanRepository(),
-                new SequentialIdGenerator("LOAN")
+                new SequentialIdGenerator("LOAN"),
+                new SequentialIdGenerator("PAY")
         );
         itemFactory = new LibraryItemFactory(new SequentialIdGenerator("ITEM"));
         patronFactory = new PatronFactory(new SequentialIdGenerator("PAT"), new LinearFineStrategy());
@@ -65,7 +66,8 @@ class LibraryLendingTest {
                         null,
                         new InMemoryPatronRepository(),
                         new InMemoryLoanRepository(),
-                        new SequentialIdGenerator("LOAN")
+                        new SequentialIdGenerator("LOAN"),
+                        new SequentialIdGenerator("PAY")
                 )
         );
     }
@@ -79,7 +81,8 @@ class LibraryLendingTest {
                         new InMemoryItemRepository(),
                         null,
                         new InMemoryLoanRepository(),
-                        new SequentialIdGenerator("LOAN")
+                        new SequentialIdGenerator("LOAN"),
+                        new SequentialIdGenerator("PAY")
                 )
         );
     }
@@ -93,7 +96,8 @@ class LibraryLendingTest {
                         new InMemoryItemRepository(),
                         new InMemoryPatronRepository(),
                         null,
-                        new SequentialIdGenerator("LOAN")
+                        new SequentialIdGenerator("LOAN"),
+                        new SequentialIdGenerator("PAY")
                 )
         );
     }
@@ -107,6 +111,22 @@ class LibraryLendingTest {
                         new InMemoryItemRepository(),
                         new InMemoryPatronRepository(),
                         new InMemoryLoanRepository(),
+                        null,
+                        new SequentialIdGenerator("PAY")
+                )
+        );
+    }
+
+    @Test
+    void shouldThrowInvalidLibraryArgumentExceptionWhenConstructedWithNullPaymentIdGenerator() {
+        // Arrange & Act & Assert
+        assertThrows(
+                InvalidLibraryArgumentException.class,
+                () -> new Library(
+                        new InMemoryItemRepository(),
+                        new InMemoryPatronRepository(),
+                        new InMemoryLoanRepository(),
+                        new SequentialIdGenerator("LOAN"),
                         null
                 )
         );
